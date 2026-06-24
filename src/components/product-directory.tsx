@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ProductCard } from "@/components/product-card";
 import { productCategories, type Product } from "@/types/product";
 
@@ -25,11 +26,59 @@ const difficultyRank: Record<Product["difficulty"], number> = {
   Advanced: 3,
 };
 
+function isPricingFilter(value: string | null): value is PricingFilter {
+  return pricingOptions.includes(value as PricingFilter);
+}
+
+function isSortOption(value: string | null): value is SortOption {
+  return value === "popular" || value === "name" || value === "difficulty";
+}
+
+function isCategoryFilter(value: string | null): boolean {
+  return value === "All" || productCategories.includes(value as Product["category"]);
+}
+
 export function ProductDirectory({ products }: ProductDirectoryProps) {
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("All");
-  const [pricing, setPricing] = useState<PricingFilter>("All");
-  const [sort, setSort] = useState<SortOption>("popular");
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const initialCategory = searchParams.get("category");
+  const initialPricing = searchParams.get("pricing");
+  const initialSort = searchParams.get("sort");
+  const [query, setQuery] = useState(searchParams.get("q") ?? "");
+  const [category, setCategory] = useState(
+    isCategoryFilter(initialCategory) && initialCategory ? initialCategory : "All",
+  );
+  const [pricing, setPricing] = useState<PricingFilter>(
+    isPricingFilter(initialPricing) ? initialPricing : "All",
+  );
+  const [sort, setSort] = useState<SortOption>(
+    isSortOption(initialSort) ? initialSort : "popular",
+  );
+
+  useEffect(() => {
+    const params = new URLSearchParams();
+    const trimmedQuery = query.trim();
+
+    if (trimmedQuery) {
+      params.set("q", trimmedQuery);
+    }
+
+    if (category !== "All") {
+      params.set("category", category);
+    }
+
+    if (pricing !== "All") {
+      params.set("pricing", pricing);
+    }
+
+    if (sort !== "popular") {
+      params.set("sort", sort);
+    }
+
+    const nextUrl = params.toString() ? `${pathname}?${params}` : pathname;
+    router.replace(nextUrl, { scroll: false });
+  }, [category, pathname, pricing, query, router, sort]);
 
   const filteredProducts = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();

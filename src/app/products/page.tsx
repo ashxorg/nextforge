@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { ProductDirectory } from "@/components/product-directory";
 import { getAllProducts } from "@/lib/products";
 
@@ -37,7 +38,15 @@ export default function ProductsPage() {
         </div>
       </div>
 
-      <ProductDirectory products={products} />
+      <Suspense
+        fallback={
+          <div className="mt-10 rounded-3xl border border-white/10 bg-slate-900 p-6 text-slate-300">
+            Loading product directory...
+          </div>
+        }
+      >
+        <ProductDirectory products={products} />
+      </Suspense>
     </main>
   );
 }
