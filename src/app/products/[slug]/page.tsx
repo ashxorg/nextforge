@@ -97,6 +97,22 @@ export default async function ProductDetailPage({
           </div>
         </div>
 
+        <div className="mt-8 flex flex-wrap gap-4">
+  <Link
+    href={`/products/${product.slug}/docs`}
+    className="rounded-full bg-cyan-300 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-200"
+  >
+    Read documentation
+  </Link>
+
+  <Link
+    href="/docs"
+    className="rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+  >
+    Docs hub
+  </Link>
+</div>
+
         <aside className="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
           <h2 className="text-xl font-bold text-white">Best for</h2>
 
