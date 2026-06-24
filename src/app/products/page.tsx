@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { ProductCard } from "@/components/product-card";
+import { getAllProducts } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Products",
@@ -6,25 +8,40 @@ export const metadata: Metadata = {
 };
 
 export default function ProductsPage() {
+  const products = getAllProducts();
+
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">
-      <p className="text-sm font-semibold uppercase tracking-[0.3em] text-cyan-300">
-        Products
-      </p>
+      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-cyan-300">
+            Products
+          </p>
 
-      <h1 className="mt-4 text-4xl font-bold tracking-tight text-white">
-        Product directory
-      </h1>
+          <h1 className="mt-4 text-4xl font-bold tracking-tight text-white">
+            Product directory
+          </h1>
 
-      <p className="mt-4 max-w-2xl text-slate-300">
-        This page will become a searchable, filterable directory of fake
-        developer tools. In the next steps, we will add typed local product data
-        and reusable product cards.
-      </p>
+          <p className="mt-4 max-w-2xl text-slate-300">
+            Browse a static catalog of developer tools. The data comes from
+            local TypeScript files, so this page does not need a backend,
+            database, or API route.
+          </p>
+        </div>
 
-      <div className="mt-10 rounded-3xl border border-dashed border-white/20 bg-white/5 p-8 text-slate-400">
-        Product grid coming next.
+        <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
+          <p className="text-sm text-slate-400">Total products</p>
+          <p className="mt-1 text-3xl font-bold text-white">
+            {products.length}
+          </p>
+        </div>
       </div>
+
+      <section className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {products.map((product) => (
+          <ProductCard key={product.slug} product={product} />
+        ))}
+      </section>
     </main>
   );
 }

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ProductCard } from "@/components/product-card";
+import { getFeaturedProducts } from "@/lib/products";
 
 const learningGoals = [
   "App Router pages and layouts",
@@ -16,6 +18,8 @@ const plannedRoutes = [
 ];
 
 export default function HomePage() {
+  const featuredProducts = getFeaturedProducts().slice(0, 3);
+
   return (
     <main>
       <section className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-[1.2fr_0.8fr] md:items-center">
@@ -88,6 +92,32 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 pb-20">
+        <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-cyan-300">
+              Featured tools
+            </p>
+            <h2 className="mt-3 text-3xl font-bold text-white">
+              Popular products
+            </h2>
+          </div>
+
+          <Link
+            href="/products"
+            className="text-sm font-semibold text-cyan-300 transition hover:text-cyan-200"
+          >
+            Browse all products →
+          </Link>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-3">
+          {featuredProducts.map((product) => (
+            <ProductCard key={product.slug} product={product} />
+          ))}
         </div>
       </section>
     </main>
