@@ -116,9 +116,3 @@ npm run build
 - Add persisted compare selections through URL params
 - Add automated accessibility checks
 - Add component-level tests for client workflows
-
-## Resume Bullets
-
-- Built a static-first Next.js App Router catalog with dynamic product pages, nested routes, catch-all documentation routes, and typed local data.
-- Implemented client-side search, filtering, sorting, URL-synced state, comparison workflows, and localStorage saved products without a backend.
-- Added production-oriented route metadata, loading states, error boundaries, not-found pages, and responsive UI polish.
