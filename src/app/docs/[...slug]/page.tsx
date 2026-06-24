@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { getAllDocs, getDocBySlug } from "@/lib/docs";
 
 type DocsCatchAllPageProps = {
@@ -57,12 +57,13 @@ export default async function DocsCatchAllPage({
   return (
     <main className="mx-auto max-w-4xl px-6 py-16">
       <div className="mb-10">
-        <Link
-          href="/docs"
-          className="text-sm font-semibold text-cyan-300 transition hover:text-cyan-200"
-        >
-          Back to docs
-        </Link>
+        <Breadcrumbs
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Docs", href: "/docs" },
+            { label: doc.title },
+          ]}
+        />
       </div>
 
       <article>

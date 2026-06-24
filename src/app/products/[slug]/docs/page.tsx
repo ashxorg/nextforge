@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { getProductDocSections } from "@/lib/product-docs";
 import { getProductBySlug, getProductSlugs } from "@/lib/products";
 
@@ -50,12 +51,14 @@ export default async function ProductDocsPage({
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">
       <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <Link
-          href={`/products/${product.slug}`}
-          className="text-sm font-semibold text-cyan-300 transition hover:text-cyan-200"
-        >
-          ← Back to {product.name}
-        </Link>
+        <Breadcrumbs
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Products", href: "/products" },
+            { label: product.name, href: `/products/${product.slug}` },
+            { label: "Docs" },
+          ]}
+        />
 
         <Link
           href="/products"

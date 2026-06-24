@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ProductCard } from "@/components/product-card";
 import {
   getProductBySlug,
@@ -56,12 +57,13 @@ export default async function ProductDetailPage({
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">
       <div className="mb-10">
-        <Link
-          href="/products"
-          className="text-sm font-semibold text-cyan-300 transition hover:text-cyan-200"
-        >
-          ← Back to products
-        </Link>
+        <Breadcrumbs
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Products", href: "/products" },
+            { label: product.name },
+          ]}
+        />
       </div>
 
       <section className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
