@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ProductCard } from "@/components/product-card";
+import { ProductDirectory } from "@/components/product-directory";
 import { getAllProducts } from "@/lib/products";
 
 export const metadata: Metadata = {
@@ -37,11 +37,7 @@ export default function ProductsPage() {
         </div>
       </div>
 
-      <section className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {products.map((product) => (
-          <ProductCard key={product.slug} product={product} />
-        ))}
-      </section>
+      <ProductDirectory products={products} />
     </main>
   );
 }
