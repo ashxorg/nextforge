@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SaveProductButton } from "@/components/save-product-button";
 import type { Product } from "@/types/product";
 
 type ProductCardProps = {
@@ -57,13 +58,15 @@ export function ProductCard({ product }: ProductCardProps) {
         ))}
       </div>
 
-      <div className="mt-auto pt-6">
+      <div className="mt-auto flex flex-wrap gap-3 pt-6">
         <Link
           href={`/products/${product.slug}`}
           className="inline-flex rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-950 transition group-hover:bg-cyan-300"
         >
           View details
         </Link>
+
+        <SaveProductButton slug={product.slug} />
       </div>
     </article>
   );

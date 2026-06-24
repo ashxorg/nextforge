@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ProductCard } from "@/components/product-card";
+import { SaveProductButton } from "@/components/save-product-button";
 import {
   getProductBySlug,
   getProductSlugs,
@@ -107,13 +108,15 @@ export default async function ProductDetailPage({
     Read documentation
   </Link>
 
-  <Link
-    href="/docs"
-    className="rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-  >
-    Docs hub
-  </Link>
-</div>
+          <Link
+            href="/docs"
+            className="rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+          >
+            Docs hub
+          </Link>
+
+          <SaveProductButton slug={product.slug} />
+        </div>
 
         <aside className="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
           <h2 className="text-xl font-bold text-white">Best for</h2>

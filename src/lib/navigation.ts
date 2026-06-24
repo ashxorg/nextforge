@@ -26,6 +26,11 @@ export const mainNavLinks: NavLink[] = [
     description: "Compare static product data",
   },
   {
+    href: "/saved",
+    label: "Saved",
+    description: "View browser-local saved products",
+  },
+  {
     href: "/pricing",
     label: "Pricing",
     description: "Compare static pricing plans",
