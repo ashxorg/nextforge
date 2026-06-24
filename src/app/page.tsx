@@ -14,6 +14,8 @@ const learningGoals = [
 const plannedRoutes = [
   { href: "/products", label: "Product Directory" },
   { href: "/docs", label: "Documentation" },
+  { href: "/compare", label: "Compare" },
+  { href: "/saved", label: "Saved" },
   { href: "/pricing", label: "Pricing" },
 ];
 
@@ -75,17 +77,18 @@ export default function HomePage() {
 
       <section className="mx-auto max-w-6xl px-6 pb-20">
         <div className="rounded-3xl border border-white/10 bg-slate-900 p-6">
-          <h2 className="text-2xl font-bold text-white">Current routes</h2>
+          <h2 className="text-2xl font-bold text-white">Project routes</h2>
           <p className="mt-2 text-slate-400">
-            These are the first route skeletons. We will expand them one by one.
+            The app is organized around static routes, dynamic product pages,
+            nested docs, and client-enhanced utility views.
           </p>
 
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {plannedRoutes.map((route) => (
               <Link
                 key={route.href}
                 href={route.href}
-                className="rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:-translate-y-1 hover:bg-white/10"
+                className="rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:-translate-y-1 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-cyan-300"
               >
                 <p className="font-semibold text-white">{route.label}</p>
                 <p className="mt-2 text-sm text-slate-400">{route.href}</p>
@@ -110,7 +113,7 @@ export default function HomePage() {
             href="/products"
             className="text-sm font-semibold text-cyan-300 transition hover:text-cyan-200"
           >
-            Browse all products →
+            Browse all products
           </Link>
         </div>
 
