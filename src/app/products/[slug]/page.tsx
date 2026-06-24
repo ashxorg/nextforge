@@ -186,7 +186,7 @@ export default async function ProductDetailPage({
             href="/products"
             className="text-sm font-semibold text-cyan-300 transition hover:text-cyan-200"
           >
-            Browse all products →
+            Browse all products
           </Link>
         </div>
 
